@@ -5,13 +5,16 @@ const initSchema = require('./config/schema');
 initSchema();
 const authRoutes = require('./routes/auth');
 const reviewRoutes = require('./routes/reviews');
+const adminRoutes = require('./routes/admin');
+const complaintRoutes = require('./routes/complaints');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/reviews', reviewRoutes);
-
+app.use('/api/admin', adminRoutes);
+app.use('/api/complaints', complaintRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Backend is running' });
