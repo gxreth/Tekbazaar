@@ -4,11 +4,14 @@ const cors = require('cors');
 const initSchema = require('./config/schema');
 initSchema();
 const authRoutes = require('./routes/auth');
+const reviewRoutes = require('./routes/reviews');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.use('/api/auth', authRoutes);
+app.use('/api/reviews', reviewRoutes);
+
 
 app.get('/', (req, res) => {
   res.json({ message: 'Backend is running' });
