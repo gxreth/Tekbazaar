@@ -25,7 +25,7 @@ function initSchema() {
       meetup_point TEXT,
       image_url TEXT,
       image_alt TEXT,
-      status TEXT NOT NULL DEFAULT 'available' CHECK (status IN ('available','reserved','sold')),
+      status TEXT NOT NULL DEFAULT 'available' CHECK (status IN ('available','reserved','sold','removed')),
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
 
@@ -70,6 +70,25 @@ function initSchema() {
       status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','in_review','resolved','dismissed')),
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS cart_items (
+      user_id INTEGER NOT NULL REFERENCES users(id),
+      listing_id INTEGER NOT NULL REFERENCES listings(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, listing_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS meetup_points (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL UNIQUE,
+      description TEXT
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_listings_category ON listings(category);
+    CREATE INDEX IF NOT EXISTS idx_listings_price ON listings(price);
+    CREATE INDEX IF NOT EXISTS idx_listings_status ON listings(status);
+    CREATE INDEX IF NOT EXISTS idx_listings_seller ON listings(seller_id);
+    CREATE INDEX IF NOT EXISTS idx_orders_buyer ON orders(buyer_id);
   `);
 }
 
