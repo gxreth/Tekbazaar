@@ -1,0 +1,27 @@
+{
+  "name": "tekbazaar-backend",
+  "version": "1.0.0",
+  "description": "TekBazaar KNUST Student Marketplace API - Group 47",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "tekbazaar",
+    "marketplace",
+    "knust"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
