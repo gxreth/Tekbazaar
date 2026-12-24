@@ -7,8 +7,14 @@ import GuestRoute from './components/GuestRoute'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 
+import { useEffect } from 'react'
+
 // Temporary page component
 function PagePlaceholder({ title }) {
+  useEffect(() => {
+    document.title = `${title} | TekBazaar`
+  }, [title])
+
   return (
     <section style={{ padding: '40px 20px' }}>
       <h1>{title}</h1>
@@ -35,15 +41,8 @@ function App() {
 
         {/* Guest-only authentication pages */}
         <Route element={<GuestRoute />}>
-          <Route
-            path="/login"
-            element={<Login />}
-          />
-
-          <Route
-            path="/signup"
-            element={<Signup />}
-          />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
         </Route>
 
         {/* Protected buyer pages */}
@@ -64,15 +63,30 @@ function App() {
           />
         </Route>
 
-        {/* Protected seller dashboard */}
+        {/* Protected seller pages */}
         <Route element={<ProtectedRoute role="seller" />}>
           <Route
-            path="/dashboard"
+            path="/seller"
             element={<PagePlaceholder title="Seller Dashboard" />}
+          />
+
+          <Route
+            path="/seller/orders"
+            element={<PagePlaceholder title="Seller Orders" />}
+          />
+
+          <Route
+            path="/seller/listings/new"
+            element={<PagePlaceholder title="Add New Listing" />}
+          />
+
+          <Route
+            path="/seller/listings/:id/edit"
+            element={<PagePlaceholder title="Edit Listing" />}
           />
         </Route>
 
-        {/* Protected admin panel */}
+        {/* Protected admin page */}
         <Route element={<ProtectedRoute role="admin" />}>
           <Route
             path="/admin"

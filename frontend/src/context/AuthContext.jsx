@@ -1,15 +1,11 @@
-import {
-  createContext,
-  useContext,
-  useState,
-} from 'react'
+import { useState, useEffect } from 'react'
 
 import {
   loginUser,
   signupUser,
 } from '../api/auth'
 
-const AuthContext = createContext(null)
+import AuthContext from './AuthContextValue'
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() =>
@@ -27,6 +23,23 @@ export function AuthProvider({ children }) {
   })
 
   const [loading, setLoading] = useState(false)
+
+  // Listen for expired authentication sessions
+  useEffect(() => {
+    function handleSessionExpired() {
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+
+      setToken(null)
+      setUser(null)
+    }
+
+    window.addEventListener('auth:logout', handleSessionExpired)
+
+    return () => {
+      window.removeEventListener('auth:logout', handleSessionExpired)
+    }
+  }, [])
 
   // Save the authenticated session
   function saveSession(data) {
@@ -47,9 +60,7 @@ export function AuthProvider({ children }) {
 
     try {
       const data = await loginUser({ email, password })
-
       saveSession(data)
-
       return data.user
     } finally {
       setLoading(false)
@@ -69,7 +80,6 @@ export function AuthProvider({ children }) {
       })
 
       saveSession(data)
-
       return data.user
     } finally {
       setLoading(false)
@@ -101,16 +111,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   )
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext)
-
-  if (!context) {
-    throw new Error(
-      'useAuth must be used inside AuthProvider'
-    )
-  }
-
-  return context
 }

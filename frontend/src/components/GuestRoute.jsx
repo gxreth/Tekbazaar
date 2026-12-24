@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../context/useAuth'
 
 function GuestRoute() {
   const { isAuthenticated, user } = useAuth()
@@ -17,7 +17,7 @@ function GuestRoute() {
   // Redirect sellers according to their account status
   if (user.role === 'seller') {
     if (user.status === 'active') {
-      return <Navigate to="/dashboard" replace />
+      return <Navigate to="/seller" replace />
     }
 
     return <Navigate to="/" replace />

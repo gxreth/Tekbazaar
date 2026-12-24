@@ -6,7 +6,6 @@ export async function api(path, options = {}) {
   }
 
   const token = localStorage.getItem('token')
-
   const isFormData = options.body instanceof FormData
 
   const headers = {
@@ -34,7 +33,18 @@ export async function api(path, options = {}) {
     )
   }
 
-  // Handle responses that contain no body
+  // Handle expired or invalid authentication tokens.
+  // Do not log the user out for incorrect login credentials.
+  if (
+    response.status === 401 &&
+    token &&
+    path !== '/auth/login'
+  ) {
+    localStorage.removeItem('token')
+    localStorage.removeItem('user')
+    window.dispatchEvent(new Event('auth:logout'))
+  }
+
   if (response.status === 204) {
     return null
   }
@@ -42,12 +52,16 @@ export async function api(path, options = {}) {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
-    throw new Error(
-      data.error ||
-      data.message ||
-      `Request failed with status ${response.status}`
-    )
+  if (response.status === 401) {
+    window.dispatchEvent(new Event('auth:logout'))
   }
+
+  throw new Error(
+    data.error ||
+    data.message ||
+    `Request failed with status ${response.status}`
+  )
+}
 
   return data
 }
