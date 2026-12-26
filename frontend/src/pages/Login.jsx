@@ -58,7 +58,7 @@ function Login() {
         user.role === 'seller' &&
         user.status === 'active'
       ) {
-        navigate('/dashboard')
+        navigate('/seller')
       } else {
         navigate('/')
       }

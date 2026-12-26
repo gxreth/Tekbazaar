@@ -52,7 +52,7 @@ function Layout() {
             {isAuthenticated &&
               user.role === 'seller' &&
               user.status === 'active' && (
-                <Link to="/dashboard" onClick={closeMenu}>
+                <Link to="/seller" onClick={closeMenu}>
                   Dashboard
                 </Link>
               )}
