@@ -76,15 +76,15 @@ function Admin() {
           : `${seller.name} has been suspended.`
       )
 
-      if (action === 'approve') {
-        setStats((current) => ({
-          ...current,
-          pending_approval: Math.max(
-            0,
-            current.pending_approval - 1
-          ),
-        }))
-      }
+      if (seller.status === 'pending') {
+  setStats((current) => ({
+    ...current,
+    pending_approval: Math.max(
+      0,
+      current.pending_approval - 1
+    ),
+  }))
+}
     } catch (err) {
       setActionError(err.message || 'Seller update failed')
     }
@@ -178,7 +178,8 @@ function Admin() {
                     <td>{seller.email}</td>
                     <td>{seller.status}</td>
                     <td>
-                      {seller.status === 'pending' && (
+                      {(seller.status === 'pending' ||
+  seller.status === 'suspended') && (
                         <button
                           type="button"
                           onClick={() =>
