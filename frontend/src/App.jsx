@@ -6,6 +6,7 @@ import GuestRoute from './components/GuestRoute'
 
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import Admin from './pages/Admin'
 
 import { useEffect } from 'react'
 
@@ -88,11 +89,11 @@ function App() {
 
         {/* Protected admin page */}
         <Route element={<ProtectedRoute role="admin" />}>
-          <Route
-            path="/admin"
-            element={<PagePlaceholder title="Admin Panel" />}
-          />
-        </Route>
+        <Route
+        path="/admin"
+        element={<Admin />}
+        />
+      </Route>
 
         {/* Page not found */}
         <Route
