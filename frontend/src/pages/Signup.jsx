@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import '../App.css'
@@ -6,6 +6,10 @@ import '../App.css'
 function Signup() {
   const { signup, loading } = useAuth()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    document.title = 'Sign Up | TekBazaar'
+  }, [])
 
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -76,14 +80,7 @@ function Signup() {
       <h1>Create Account</h1>
       <p>Join the TekBazaar community.</p>
 
-      {serverError && (
-        <p className="error-message" role="alert">
-          {serverError}
-        </p>
-      )}
-
       <form onSubmit={handleSubmit} noValidate>
-
         <div>
           <label htmlFor="name">Full Name</label>
           <input
@@ -124,6 +121,12 @@ function Signup() {
               {errors.email}
             </small>
           )}
+
+          {serverError && (
+            <p className="error-message" role="alert">
+              {serverError}
+            </p>
+          )}
         </div>
 
         <div>
@@ -148,9 +151,7 @@ function Signup() {
         </div>
 
         <div>
-          <label htmlFor="confirmPassword">
-            Confirm Password
-          </label>
+          <label htmlFor="confirmPassword">Confirm Password</label>
           <input
             id="confirmPassword"
             type="password"
@@ -192,7 +193,6 @@ function Signup() {
         <button type="submit" disabled={loading}>
           {loading ? 'Creating account...' : 'Sign Up'}
         </button>
-
       </form>
 
       <p>
