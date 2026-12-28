@@ -85,6 +85,13 @@
   margin-top: 5px;
 }
 
+.auth-container .error-message {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 6px;
+  display: block;
+}
+
 .auth-container input[aria-invalid="true"] {
   border-color: #dc2626;
 }

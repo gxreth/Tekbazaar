@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import '../App.css'
@@ -6,6 +6,10 @@ import '../App.css'
 function Login() {
   const { login, loading } = useAuth()
   const navigate = useNavigate()
+
+  useEffect(() => {
+    document.title = 'Login | TekBazaar'
+  }, [])
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -72,12 +76,6 @@ function Login() {
       <h1>Welcome Back</h1>
       <p>Log in to your TekBazaar account.</p>
 
-      {serverError && (
-        <p className="error-message" role="alert">
-          {serverError}
-        </p>
-      )}
-
       <form onSubmit={handleSubmit} noValidate>
         <div>
           <label htmlFor="email">Email</label>
@@ -98,6 +96,12 @@ function Login() {
             <small id="email-error" className="error-message">
               {errors.email}
             </small>
+          )}
+
+          {serverError && (
+            <p className="error-message" role="alert">
+              {serverError}
+            </p>
           )}
         </div>
 
