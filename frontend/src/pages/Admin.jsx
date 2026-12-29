@@ -16,6 +16,10 @@ function Admin() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
+    document.title = 'Admin Panel | TekBazaar'
+  }, [])
+
+  useEffect(() => {
     async function loadAdminData() {
       try {
         setLoading(true)
@@ -174,10 +178,10 @@ function Admin() {
               <tbody>
                 {sellers.map((seller) => (
                   <tr key={seller.id}>
-                    <td>{seller.name}</td>
-                    <td>{seller.email}</td>
-                    <td>{seller.status}</td>
-                    <td>
+                    <td data-label="Name">{seller.name}</td>
+                    <td data-label="Email">{seller.email}</td>
+                    <td data-label="Status">{seller.status}</td>
+                    <td data-label="Actions">
                       {(seller.status === 'pending' ||
   seller.status === 'suspended') && (
                         <button
@@ -193,6 +197,7 @@ function Admin() {
                       {seller.status !== 'suspended' && (
                         <button
                           type="button"
+                          className="button-danger"
                           onClick={() =>
                             handleSellerAction(seller, 'suspend')
                           }
@@ -230,15 +235,15 @@ function Admin() {
               <tbody>
                 {complaints.map((complaint) => (
                   <tr key={complaint.id}>
-                    <td>{complaint.reporter_name}</td>
-                    <td>
+                    <td data-label="Reporter">{complaint.reporter_name}</td>
+                    <td data-label="About">
                       {complaint.listing_title ||
                         complaint.seller_name ||
                         'Not specified'}
                     </td>
-                    <td>{complaint.message}</td>
-                    <td>{complaint.status}</td>
-                    <td>
+                    <td data-label="Message">{complaint.message}</td>
+                    <td data-label="Status">{complaint.status}</td>
+                    <td data-label="Action">
                       {complaint.status !== 'resolved' &&
                         complaint.status !== 'dismissed' && (
                           <button
