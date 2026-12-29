@@ -70,6 +70,13 @@ function initSchema() {
       status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','in_review','resolved','dismissed')),
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+        CREATE TABLE IF NOT EXISTS listing_photos (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      listing_id INTEGER NOT NULL REFERENCES listings(id) ON DELETE CASCADE,
+      url TEXT NOT NULL,
+      alt TEXT NOT NULL,
+      position INTEGER NOT NULL DEFAULT 0
+    );
   `);
 }
 
