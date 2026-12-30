@@ -3,11 +3,12 @@ const cors = require('cors');
 const helmet = require('helmet');
 
 const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
 const categoriesRoutes = require('./routes/categories.routes');
 const hallsRoutes = require('./routes/halls.routes');
 const meetupPointsRoutes = require('./routes/meetup-points.routes');
 const favouritesRoutes = require('./routes/favourites.routes');
-const authRoutes = require('./routes/auth.routes');
+const ordersRoutes = require('./routes/orders.routes');
 
 const errorHandler = require('./middleware/errorHandler');
 
@@ -31,6 +32,7 @@ app.use('/api/v1/categories', categoriesRoutes);
 app.use('/api/v1/halls', hallsRoutes);
 app.use('/api/v1/meetup-points', meetupPointsRoutes);
 app.use('/api/v1/favourites', favouritesRoutes);
+app.use('/api/v1/orders', ordersRoutes);
 
 app.use((req, res) => {
     res.status(404).json({
