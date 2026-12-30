@@ -6,6 +6,8 @@ const helmet = require('helmet');
 const healthRoutes = require('./routes/health.routes');
 const categoriesRoutes = require('./routes/categories.routes');
 const hallsRoutes = require('./routes/halls.routes');
+const meetupPointsRoutes = require('./routes/meetup-points.routes');
+
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -23,9 +25,9 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/health', healthRoutes);
-
 app.use('/api/v1/categories', categoriesRoutes);
 app.use('/api/v1/halls', hallsRoutes);
+app.use('/api/v1/meetup-points', meetupPointsRoutes);
 
 app.use((req, res) => {
     res.status(404).json({
