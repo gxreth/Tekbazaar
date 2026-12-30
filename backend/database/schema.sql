@@ -110,3 +110,17 @@ CREATE INDEX IF NOT EXISTS idx_listings_price ON listings(price);
 CREATE INDEX IF NOT EXISTS idx_listings_status ON listings(status);
 CREATE INDEX IF NOT EXISTS idx_listings_seller ON listings(seller_id);
 CREATE INDEX IF NOT EXISTS idx_orders_buyer ON orders(buyer_id);
+
+-- Initial KNUST meetup points
+INSERT OR IGNORE INTO meetup_points (name, description, is_active)
+VALUES
+('KNUST Commercial Area', 'Public meetup location within KNUST Commercial Area.', 1),
+('KNUST Library', 'Meetup point near KNUST Library.', 1),
+('Great Hall', 'Meetup point near Great Hall.', 1),
+('Republic Hall', 'Meetup point near Republic Hall.', 1),
+('Unity Hall', 'Meetup point near Unity Hall.', 1),
+('Independence Hall', 'Meetup point near Independence Hall.', 1),
+('College of Science', 'Meetup point near College of Science.', 1),
+('College of Engineering', 'Meetup point near College of Engineering.', 1),
+('Ayeduase Gate', 'Public meetup location near Ayeduase Gate.', 1),
+('KNUST Main Gate', 'Public meetup location near KNUST Main Gate.', 1);
