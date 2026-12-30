@@ -1,0 +1,43 @@
+.tabbar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.tabbar__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--tabbar-height);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.tabbar__link.active {
+  color: var(--green-600);
+}
+
+/* Keep page content from hiding behind the bar on phones */
+@media (max-width: 767px) {
+  #main-content {
+    padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  }
+}
+
+/* The header handles navigation on larger screens */
+@media (min-width: 768px) {
+  .tabbar {
+    display: none;
+  }
+}

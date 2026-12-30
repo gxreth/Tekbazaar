@@ -1,0 +1,142 @@
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover {
+  box-shadow: 0 6px 20px rgba(27, 29, 46, 0.12);
+  transform: translateY(-2px);
+}
+
+.product-card:focus-within {
+  outline: 3px solid var(--green-600);
+  outline-offset: 2px;
+}
+
+/* Tint colors for each category tile */
+.product-card[data-category='food'] {
+  --tint: #fff1e0;
+  --tint-ink: #b45309;
+}
+.product-card[data-category='thrift'] {
+  --tint: #efe9fd;
+  --tint-ink: #5b3cc4;
+}
+.product-card[data-category='books'] {
+  --tint: #e6f0fd;
+  --tint-ink: #1d5fb4;
+}
+.product-card[data-category='electronics'] {
+  --tint: #e3f6f8;
+  --tint-ink: #0e7490;
+}
+.product-card[data-category='printing'] {
+  --tint: #eceef3;
+  --tint-ink: #3b4156;
+}
+.product-card[data-category='beauty'] {
+  --tint: #fde8ee;
+  --tint-ink: #be2f57;
+}
+.product-card[data-category='laundry'] {
+  --tint: #e6f6fd;
+  --tint-ink: #0369a1;
+}
+.product-card[data-category='tutoring'] {
+  --tint: #e8f5ee;
+  --tint-ink: #137a50;
+}
+
+.product-card__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  color: var(--tint-ink, var(--green-700));
+  background: var(--tint, var(--green-50));
+}
+
+.product-card__featured {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+}
+
+.product-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+}
+
+.product-card__category {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.product-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Makes the whole card clickable through the title link */
+.product-card__title a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.product-card__price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--green-600);
+}
+
+.product-card__rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.product-card__rating svg {
+  color: var(--star);
+}
+
+.product-card__count {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.product-card__seller {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.product-card__place {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.product-card__place svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
