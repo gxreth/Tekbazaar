@@ -35,8 +35,8 @@ function Signup() {
 
     if (!password) {
       newErrors.password = 'Password is required'
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters'
+    } else if (password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters'
     }
 
     if (!confirmPassword) {
@@ -138,7 +138,7 @@ function Signup() {
             onChange={(e) =>
               updateField('password', e.target.value, setPassword)
             }
-            placeholder="At least 6 characters"
+            placeholder="At least 8 characters"
             aria-invalid={Boolean(errors.password)}
             aria-describedby="password-error"
             required
