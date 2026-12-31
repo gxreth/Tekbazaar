@@ -29,11 +29,17 @@ function validate(b, partial = false) {
   if (b.status !== undefined && !STATUSES.includes(b.status)) errors.status = 'Status must be available, reserved or sold';
   return errors;
 }
-
 function photosOf(id) {
-  return db.prepare('SELECT id, url, alt FROM listing_photos WHERE listing_id = ? ORDER BY position').all(id);
+  return db.prepare('SELECT id, url, alt FROM listing_photos WHERE listing_id = ? ORDER BY position, id').all(id);
 }
 
+function syncCover(id) {
+  const first = db
+    .prepare('SELECT url, alt FROM listing_photos WHERE listing_id = ? ORDER BY position, id LIMIT 1')
+    .get(id);
+  db.prepare('UPDATE listings SET image_url = ?, image_alt = ? WHERE id = ?')
+    .run(first ? first.url : null, first ? first.alt : null, id);
+}
 // GET /api/listings?search=&category=&hall=&minPrice=&maxPrice=&status=
 router.get('/', (req, res) => {
   const { search, category, hall, minPrice, maxPrice, status } = req.query;
@@ -54,7 +60,7 @@ router.get('/mine', requireAuth, (req, res) => {
   const listings = db.prepare(`${BASE_SELECT} WHERE l.seller_id = ? ORDER BY l.created_at DESC`).all(req.user.id);
   const count = (s) => listings.filter((l) => l.status === s).length;
   const soldThisWeek = db
-    .prepare("SELECT COUNT(*) AS n FROM listings WHERE seller_id = ? AND status = 'sold' AND created_at >= datetime('now','-7 days')")
+    .prepare("SELECT COUNT(*) AS n FROM listings WHERE seller_id = ? AND status = 'sold' AND sold_at >= datetime('now','-7 days')")
     .get(req.user.id).n;
   res.json({ stats: { active: count('available'), reserved: count('reserved'), sold_this_week: soldThisWeek }, listings });
 });
@@ -114,8 +120,12 @@ router.put('/:id', requireAuth, (req, res) => {
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please fix the highlighted fields', errors });
 
   const m = { ...l, ...req.body };
-  db.prepare(`UPDATE listings SET title=?, description=?, category=?, price=?, hall=?, condition=?, meetup_point=?, status=? WHERE id=?`)
-    .run(String(m.title).trim(), m.description, m.category, Number(m.price), m.hall, m.condition, m.meetup_point, m.status, l.id);
+    db.prepare(`UPDATE listings SET title=?, description=?, category=?, price=?, hall=?, condition=?, meetup_point=?, status=?,
+              sold_at = CASE WHEN ? = 'sold' AND sold_at IS NULL THEN datetime('now')
+                             WHEN ? != 'sold' THEN NULL
+                             ELSE sold_at END
+              WHERE id=?`)
+    .run(String(m.title).trim(), m.description, m.category, Number(m.price), m.hall, m.condition, m.meetup_point, m.status, m.status, m.status, l.id);
   res.json({ ...db.prepare(`${BASE_SELECT} WHERE l.id = ?`).get(l.id), photos: photosOf(l.id) });
 });
 
@@ -161,7 +171,8 @@ router.delete('/:id/photos/:photoId', requireAuth, (req, res) => {
   const photo = photos.find((p) => p.id === Number(req.params.photoId));
   if (!photo) return res.status(404).json({ error: 'Photo not found' });
   if (photos.length === 1) return res.status(400).json({ error: 'A listing needs at least one photo' });
-  db.prepare('DELETE FROM listing_photos WHERE id = ?').run(photo.id);
+   db.prepare('DELETE FROM listing_photos WHERE id = ?').run(photo.id);
+  syncCover(l.id);
   removeFiles([photo.url]);
   res.json(photosOf(l.id));
 });

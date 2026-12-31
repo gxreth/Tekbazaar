@@ -97,6 +97,20 @@ function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_listings_seller ON listings(seller_id);
     CREATE INDEX IF NOT EXISTS idx_orders_buyer ON orders(buyer_id);
   `);
-}
+
+  const cols = db.prepare('PRAGMA table_info(listings)').all().map((c) => c.name);
+  if (!cols.includes('sold_at')) {
+    db.exec('ALTER TABLE listings ADD COLUMN sold_at TEXT');
+    db.exec("UPDATE listings SET sold_at = created_at WHERE status = 'sold'");
+  }
+
+  db.exec(`
+    UPDATE listings SET
+      image_url = (SELECT url FROM listing_photos WHERE listing_id = listings.id ORDER BY position, id LIMIT 1),
+      image_alt = (SELECT alt FROM listing_photos WHERE listing_id = listings.id ORDER BY position, id LIMIT 1)
+    WHERE EXISTS (SELECT 1 FROM listing_photos WHERE listing_id = listings.id)
+      AND (image_url IS NULL OR image_url NOT IN (SELECT url FROM listing_photos WHERE listing_id = listings.id))
+  `);
+  }
 
 module.exports = initSchema;
