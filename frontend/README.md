@@ -12,7 +12,8 @@ Technologies
 
 Pages and Routes
 
-* Browse listings: /
+* Home: /
+* Browse listings: /browse (filters in the address, for example /browse?search=rice&category=Food)
 * Listing details: /listings/:id
 * Saved items: /saved
 * Cart: /cart

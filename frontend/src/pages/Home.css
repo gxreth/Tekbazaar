@@ -1,0 +1,304 @@
+.home {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Lets the listings row scroll instead of stretching the page */
+.home > * {
+  min-width: 0;
+}
+
+/* ---------- Hero ---------- */
+.home-hero {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  background: linear-gradient(135deg, var(--green-50) 0%, #ffffff 75%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.home-hero__intro {
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--green-700);
+}
+
+.home-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.home-hero__text {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.home-hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-5);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.home-hero__trust li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.home-hero__trust svg {
+  color: var(--green-600);
+}
+
+/* ---------- Promo tile ---------- */
+.home-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--navy-900);
+  border-radius: var(--radius-md);
+}
+
+.home-promo > :not(.home-promo__icon) {
+  position: relative;
+}
+
+.home-promo__day {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.home-promo h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.home-promo__text {
+  max-width: 28ch;
+  margin-bottom: var(--space-3);
+  color: var(--navy-text);
+}
+
+.home-promo__icon {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  opacity: 0.1;
+}
+
+/* ---------- Sections ---------- */
+.home-panel {
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.home-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.home-heading h2 {
+  font-size: 1.25rem;
+}
+
+.home-heading__link {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--green-600);
+}
+
+.home-heading__link:hover {
+  text-decoration: underline;
+}
+
+.home-status {
+  display: grid;
+  gap: var(--space-4);
+  place-content: center;
+  justify-items: center;
+  min-height: 160px;
+  padding: var(--space-5) var(--space-4);
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--bg);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Category tiles ---------- */
+.home-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.home-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding-block: var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease;
+}
+
+.home-category:hover {
+  border-color: var(--green-600);
+}
+
+.home-category__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--green-700);
+  background: var(--green-50);
+  border-radius: 50%;
+}
+
+/* Keep "Electronics" inside its tile on small phones */
+@media (max-width: 380px) {
+  .home-category {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .home-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- How it works ---------- */
+.home-steps {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  counter-reset: step;
+}
+
+.home-step {
+  padding: var(--space-4);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.home-step::before {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: var(--space-3);
+  font-weight: 800;
+  color: #ffffff;
+  content: counter(step);
+  background: var(--green-600);
+  border-radius: 50%;
+  counter-increment: step;
+}
+
+.home-step h3 {
+  margin-bottom: var(--space-1);
+  font-size: 1rem;
+}
+
+.home-step p {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Seller banner ---------- */
+.home-sell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  color: #ffffff;
+  background: var(--navy-900);
+  border-radius: var(--radius-lg);
+}
+
+.home-sell h2 {
+  font-size: 1.375rem;
+}
+
+.home-sell p {
+  max-width: 46ch;
+  margin-top: var(--space-2);
+  color: var(--navy-text);
+}
+
+.home-promo :focus-visible,
+.home-sell :focus-visible {
+  outline-color: var(--mint);
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) {
+  .home-hero {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    padding: var(--space-6);
+  }
+
+  .home-panel {
+    padding: var(--space-5);
+  }
+
+  .home-category {
+    font-size: 0.8125rem;
+  }
+
+  .home-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-sell {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-categories {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}

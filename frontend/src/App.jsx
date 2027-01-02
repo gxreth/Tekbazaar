@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import GuestRoute from './components/GuestRoute'
 
+import Home from './pages/Home'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Admin from './pages/Admin'
@@ -17,7 +18,7 @@ function PagePlaceholder({ title }) {
   }, [title])
 
   return (
-    <section style={{ padding: '40px 20px' }}>
+    <section className="placeholder-page">
       <h1>{title}</h1>
       <p>This page is under development.</p>
     </section>
@@ -30,8 +31,10 @@ function App() {
       <Route element={<Layout />}>
 
         {/* Public pages */}
+        <Route path="/" element={<Home />} />
+
         <Route
-          path="/"
+          path="/browse"
           element={<PagePlaceholder title="Browse Listings" />}
         />
 
