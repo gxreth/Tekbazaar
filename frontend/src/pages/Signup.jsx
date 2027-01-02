@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import '../App.css'
 
 function Signup() {
   const { signup, loading } = useAuth()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
 
   useEffect(() => {
     document.title = 'Sign Up | TekBazaar'
@@ -15,7 +16,11 @@ function Signup() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
-  const [role, setRole] = useState('buyer')
+
+  // "Sell on TekBazaar" links here with ?role=seller, so Seller is already picked
+  const [chosenRole, setRole] = useState(null)
+  const defaultRole = searchParams.get('role') === 'seller' ? 'seller' : 'buyer'
+  const role = chosenRole ?? defaultRole
 
   const [errors, setErrors] = useState({})
   const [serverError, setServerError] = useState('')

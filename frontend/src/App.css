@@ -1,22 +1,21 @@
 .auth-container {
   width: 100%;
   max-width: 420px;
-  margin: 50px auto;
+  margin: 24px auto;
   padding: 32px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .auth-container h1 {
   margin-bottom: 8px;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .auth-container > p {
   margin-bottom: 20px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .auth-container form {
@@ -33,40 +32,40 @@
 
 .auth-container label {
   font-weight: 600;
-  color: #374151;
+  color: var(--text);
 }
 
 .auth-container input,
 .auth-container select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  background-color: #ffffff;
-  color: #222222;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text);
   font-family: inherit;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .auth-container input:focus,
 .auth-container select:focus {
-  outline: 2px solid #2563eb;
-  border-color: #2563eb;
+  outline: 2px solid var(--green-600);
+  border-color: var(--green-600);
 }
 
 .auth-container button {
   padding: 12px;
   border: none;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
+  border-radius: var(--radius-sm);
+  background: var(--green-600);
+  color: #ffffff;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
 }
 
 .auth-container button:hover {
-  background: #1d4ed8;
+  background: var(--green-700);
 }
 
 .auth-container button:disabled {
@@ -75,7 +74,8 @@
 }
 
 .auth-container a {
-  color: #2563eb;
+  color: var(--green-600);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -85,28 +85,31 @@
 
 .error-message {
   display: block;
-  color: #dc2626;
+  color: var(--danger);
   font-size: 13px;
   margin-top: 5px;
 }
 
 .auth-container .error-message {
-  color: #dc2626;
+  color: var(--danger);
   font-size: 14px;
   margin-top: 6px;
   display: block;
 }
 
 .auth-container input[aria-invalid="true"] {
-  border-color: #dc2626;
+  border-color: var(--danger);
+}
+
+/* The line under the form, such as "Already have an account?" */
+.auth-container form + p {
+  margin: 24px 0 0;
+  text-align: center;
 }
 
 /* Admin Panel */
 .admin-page {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
   min-width: 0;
 }
 
@@ -116,11 +119,11 @@
 
 .admin-heading h1 {
   margin-bottom: 8px;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .admin-heading p {
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .admin-stats {
@@ -132,20 +135,20 @@
 
 .admin-stat-card {
   padding: 20px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 .admin-stat-card h2 {
   margin-bottom: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 15px;
 }
 
 .admin-stat-card p {
-  color: #1f2937;
+  color: var(--text);
   font-size: 28px;
   font-weight: bold;
 }
@@ -157,38 +160,38 @@
 
 .admin-section h2 {
   margin-bottom: 16px;
-  color: #1f2937;
+  color: var(--text);
 }
 
 .admin-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .admin-table {
   width: 100%;
   min-width: 650px;
   border-collapse: collapse;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .admin-table th,
 .admin-table td {
   padding: 14px 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
   text-align: left;
 }
 
 .admin-table th {
-  background: #f9fafb;
-  color: #374151;
+  background: var(--bg);
+  color: var(--text);
   font-size: 14px;
 }
 
 .admin-table td {
-  color: #4b5563;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -196,39 +199,35 @@
   margin: 3px;
   padding: 8px 12px;
   border: none;
-  border-radius: 5px;
-  background: #2563eb;
+  border-radius: var(--radius-sm);
+  background: var(--green-600);
   color: #ffffff;
   cursor: pointer;
 }
 
 .admin-table button:hover {
-  background: #1d4ed8;
+  background: var(--green-700);
 }
 
 .admin-table .button-danger {
-  background: #dc2626;
+  background: var(--danger);
 }
 
 .admin-table .button-danger:hover {
-  background: #b91c1c;
+  background: var(--danger-dark);
 }
 
 .admin-success {
   margin-bottom: 16px;
-  color: #15803d;
+  color: var(--green-700);
 }
 
 .admin-error {
   margin-bottom: 16px;
-  color: #dc2626;
+  color: var(--danger);
 }
 
 @media (max-width: 600px) {
-  .admin-page {
-    padding: 16px;
-  }
-
   .admin-stats {
     grid-template-columns: 1fr;
   }
@@ -258,9 +257,9 @@
   .admin-table tr {
     margin-bottom: 16px;
     padding: 8px 16px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
   }
 
   .admin-table td {
@@ -277,7 +276,7 @@
     content: attr(data-label);
     display: block;
     margin-bottom: 2px;
-    color: #374151;
+    color: var(--text);
     font-size: 12px;
     font-weight: 600;
   }
